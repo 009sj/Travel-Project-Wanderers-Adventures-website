@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderful Adventures | Travel Like a Local</title>
+    <style>
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fefefe;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header with personal touch */
+        header {
+            padding: 30px 0 20px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 40px;
+        }
+        
+        .site-title {
+            font-size: 42px;
+            font-weight: normal;
+            color: #2c5530;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+        
+        .tagline {
+            font-size: 18px;
+            color: #7a7a7a;
+            font-style: italic;
+            margin-bottom: 25px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #5a5a5a;
+            font-size: 17px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #2c5530;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: #2c5530;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero section */
+        .hero {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .hero-text {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            max-width: 500px;
+            border-radius: 4px;
+        }
+        
+        .hero-text h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #2c5530;
+            font-weight: normal;
+        }
+        
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #2c5530;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .btn:hover {
+            background: #1e3a22;
+        }
+        
+        /* Section styles */
+        section {
+            margin-bottom: 70px;
+        }
+        
+        h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #2c5530;
+            font-weight: normal;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        /* Destinations */
+        .destinations {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .destination-card {
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .destination-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .destination-content {
+            padding: 20px;
+        }
+        
+        .destination-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #2c5530;
+        }
+        
+        .destination-content p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        /* Stories */
+        .story {
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .story:last-child {
+            border-bottom: none;
+        }
+        
+        .story-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .story-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .story-meta h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .story-meta p {
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .story-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        
+        /* Tips */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .tip-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 4px;
+            border-left: 4px solid #2c5530;
+        }
+        
+        .tip-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2c5530;
+        }
+        
+        /* About */
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-image {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+        }
+        
+        /* Contact */
+        .contact-info {
+            margin-bottom: 30px;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #2c5530;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #1e3a22;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid #e0e0e0;
+            color: #777;
+            font-size: 15px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-text {
+                position: static;
+                margin-top: 20px;
+                max-width: 100%;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="site-title">Wanderful Adventures</h1>
+        <p class="tagline">Travel stories and tips from someone who's been there</p>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#stories">Travel Stories</a></li>
+                <li><a href="#tips">Travel Tips</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Beautiful mountain landscape" class="hero-image">
+            <div class="hero-text">
+                <h1>Travel Should Feel Like Coming Home</h1>
+                <p>Hi there! I'm Shivam, and I've been traveling the world for over a decade. This site is my little corner of the internet where I share my favorite places and travel lessons learned the hard way.</p>
+                <a href="#stories" class="btn">Read My Stories</a>
+            </div>
+        </section>
+
+        <section id="destinations">
+            <h2>Places I Love</h2>
+            <div class="destinations">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1536152470836-b943b246224c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Traditional Japanese street" class="destination-image">
+                    <div class="destination-content">
+                        <h3>Kyoto, Japan</h3>
+                        <p>I spent three months living in Kyoto and fell in love with its quiet temples, hidden gardens, and the way the light hits the old wooden buildings in the early morning.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Mountain landscape in Norway" class="destination-image">
+                    <div class="destination-content">
+                        <h3>Norwegian Fjords</h3>
+                        <p>Hiking through the fjords felt like stepping into a fairy tale. The scale of everything is just breathtaking. Don't make my mistake - pack proper waterproof gear!</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Colorful buildings in Mexico" class="destination-image">
+                    <div class="destination-content">
+                        <h3>Oaxaca, Mexico</h3>
+                        <p>The food alone is worth the trip. I still dream about the mole and fresh tortillas. The people are so warm and the markets are bursting with color and life.</p>
+                        <a href="#" class="btn">Read More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="stories">
+            <h2>Travel Stories</h2>
+            
+            <article class="story">
+                <div class="story-header">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Sarah's profile picture" class="story-avatar">
+                    <div class="story-meta">
+                        <h3>That Time I Got Lost in Marrakech</h3>
+                        <p>Posted on March 12, 2023 • 8 min read</p>
+                    </div>
+                </div>
+                <p>It was my second day in Morocco, and I decided to be adventurous and explore the medina without a map. Big mistake. Or was it? Getting completely lost led me to the most incredible hidden tea shop where I spent the afternoon chatting with the owner and his family.</p>
+                <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Marrakech market" class="story-image">
+                <p>Sometimes the best travel experiences come from plans gone wrong. I learned more about Moroccan culture in those few hours than I would have on any guided tour.</p>
+                <a href="#" class="btn">Continue Reading</a>
+            </article>
+            
+            <article class="story">
+                <div class="story-header">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" alt="Sarah's profile picture" class="story-avatar">
+                    <div class="story-meta">
+                        <h3>Learning to Slow Down in Vietnam</h3>
+                        <p>Posted on January 28, 2023 • 6 min read</p>
+                    </div>
+                </div>
+                <p>I used to be the type of traveler who tried to see everything. My first trip to Vietnam was a whirlwind of cities, sites, and overnight buses. On my second visit, I stayed in one place for three weeks and finally understood what people mean by "slow travel."</p>
+                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Vietnamese countryside" class="story-image">
+                <p>Staying in Hoi An for an extended period let me form real connections with locals, learn to cook proper pho, and discover places that aren't in any guidebook.</p>
+                <a href="#" class="btn">Continue Reading</a>
+            </article>
+        </section>
+
+        <section id="tips">
+            <h2>Travel Tips I've Learned</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>Pack Less Than You Think</h3>
+                    <p>After years of overpacking, I've learned you really only need about half of what you initially want to bring. Most places have laundry facilities, and you'll thank yourself when you're not lugging around a heavy suitcase.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h3>Learn a Few Local Phrases</h3>
+                    <p>Even just "hello," "thank you," and "please" can completely change how locals interact with you. It shows respect and often leads to warmer welcomes and better experiences.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h3>Always Carry Snacks</h3>
+                    <p>There's nothing worse than being hungry in an unfamiliar place. I always pack some nuts, granola bars, or fruit in my day bag. It's saved me many times when restaurants were closed or I was somewhere remote.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h3>Get Lost on Purpose</h3>
+                    <p>Some of my favorite travel memories came from wandering without a destination. Put away the map for an afternoon and see where the streets take you. Just make sure you know how to get back!</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Sarah enjoying a sunset" class="about-image">
+                <div class="about-text">
+                    <p>Hello! I'm Shivam, and I caught the travel bug when I studied abroad in Spain during college. That semester turned into a lifelong passion for exploring new places and cultures.</p>
+                    <p>I started this blog back in 2015 as a way to share photos and stories with friends and family. Over the years, it's grown into this little community of fellow travelers.</p>
+                    <p>When I'm not traveling, I'm usually planning my next trip, reading travel memoirs, or trying to recreate dishes I've tried abroad in my tiny kitchen.</p>
+                    <p>I believe travel should be about connection, not just checking places off a list. My goal is to help you travel more meaningfully and make memories that will last long after you return home.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div class="contact-info">
+                <p>I love hearing from fellow travelers! Feel free to reach out with questions, travel stories of your own, or just to say hello.</p>
+                <p>Email: shivamsmakwana369@gmail.com</p>
+                <p>I try to respond to all messages within a few days.</p>
+            </div>
+            <div class="social-links">
+                <a href="#">IG</a>
+                <a href="#">FB</a>
+                <a href="#">TW</a>
+                <a href="#">YT</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Wanderful Adventures &copy; 2023 • All photos are my own unless noted</p>
+        <p>Made with lots of coffee and a worn-out passport</p>
+    </footer>
+</body>
+</html>
